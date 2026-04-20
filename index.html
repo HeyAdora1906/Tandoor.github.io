@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tandoor Indian Restaurant & Bar | Bogotá</title>
+    <meta name="description" content="El Auténtico Fuego de la India en el Corazón de Bogotá. Despierte sus sentidos con un viaje culinario de lujo.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --clr-bg: #0a0a0a;
+            --clr-bg-alt: #151515;
+            --clr-red: #8b0000;
+            --clr-red-hover: #a30000;
+            --clr-gold: #d4af37;
+            --clr-gold-hover: #f1c40f;
+            --clr-text: #f5f5f5;
+            --clr-text-muted: #a0a0a0;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background-color: var(--clr-bg); color: var(--clr-text); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 600; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITIES --- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { color: var(--clr-gold); font-size: 2.8rem; margin-bottom: 15px; }
+        .section-subtitle { color: var(--clr-text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+        
+        .btn { display: inline-block; padding: 14px 32px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; cursor: pointer; transition: var(--transition); border: 2px solid transparent; }
+        .btn-gold { color: var(--clr-gold); border-color: var(--clr-gold); background: transparent; }
+        .btn-gold:hover { background: var(--clr-gold); color: var(--clr-bg); }
+        .btn-red { background: var(--clr-red); color: var(--clr-text); border-color: var(--clr-red); }
+        .btn-red:hover { background: var(--clr-red-hover); border-color: var(--clr-red-hover); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAVBAR --- */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 25px 0; transition: var(--transition); }
+        header.scrolled { background: rgba(10, 10, 10, 0.98); padding: 15px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1); backdrop-filter: blur(5px); }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-title); font-size: 2rem; color: var(--clr-gold); font-weight: 700; }
+        .logo span { color: var(--clr-red); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--clr-gold); }
+        .nav-social { color: var(--clr-gold); font-size: 1.2rem; }
+        .menu-toggle { display: none; color: var(--clr-gold); font-size: 1.8rem; cursor: pointer; }
+
+        /* --- HERO --- */
+        .hero { height: 100vh; display: flex; align-items: center; background: linear-gradient(to right, rgba(10,10,10,0.9), rgba(10,10,10,0.4)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; }
+        .hero-content { max-width: 700px; }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; color: var(--clr-text); }
+        .hero h1 span { color: var(--clr-gold); font-style: italic; }
+        .hero p { font-size: 1.2rem; color: var(--clr-text-muted); margin-bottom: 40px; }
+        .hero-btns { display: flex; gap: 20px; }
+
+        /* --- ABOUT & EXPERIENCE --- */
+        .bg-alt { background-color: var(--clr-bg-alt); }
+        .text-center { text-align: center; }
+        .about-text { max-width: 800px; margin: 0 auto; font-size: 1.15rem; color: var(--clr-text-muted); }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 50px; }
+        .feature-card { text-align: center; padding: 40px 30px; border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 8px; transition: var(--transition); }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--clr-gold); }
+        .feature-icon { font-size: 3rem; color: var(--clr-red); margin-bottom: 20px; }
+        .feature-card h3 { color: var(--clr-gold); font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* --- DISHES --- */
+        .dishes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .dish-card { background: var(--clr-bg-alt); border-radius: 8px; overflow: hidden; transition: var(--transition); }
+        .dish-card:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15); }
+        .dish-img { height: 250px; width: 100%; object-fit: cover; }
+        .dish-info { padding: 25px; text-align: center; }
+        .dish-info h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--clr-gold); }
+        .dish-info p { font-size: 0.95rem; color: var(--clr-text-muted); }
+
+        /* --- OFFER --- */
+        .offer { background: linear-gradient(rgba(139, 0, 0, 0.85), rgba(139, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed; text-align: center; padding: 100px 0; }
+        .offer h2 { font-size: 3.5rem; color: var(--clr-gold); margin-bottom: 20px; }
+        .offer p { font-size: 1.2rem; margin-bottom: 40px; max-width: 700px; margin-inline: auto; }
+
+        /* --- CONTACT & RESERVATION --- */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        
+        .res-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .res-form .full { grid-column: 1 / -1; }
+        .res-form input, .res-form select, .res-form textarea { width: 100%; padding: 15px; background: var(--clr-bg); border: 1px solid rgba(255,255,255,0.1); color: var(--clr-text); border-radius: 4px; font-family: var(--font-body); }
+        .res-form input:focus, .res-form select:focus, .res-form textarea:focus { outline: none; border-color: var(--clr-gold); }
+        
+        .contact-info { display: flex; flex-direction: column; gap: 30px; }
+        .info-block h4 { color: var(--clr-gold); font-size: 1.2rem; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
+        .info-block p, .info-block a { color: var(--clr-text-muted); }
+        .info-block a:hover { color: var(--clr-gold); }
+        
+        .map iframe { width: 100%; height: 250px; border: 0; border-radius: 8px; filter: grayscale(80%) contrast(1.2); margin-top: 20px; }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 40px 0; background: #050505; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+        .footer-tagline { font-family: var(--font-title); font-size: 1.5rem; color: var(--clr-gold); font-style: italic; margin-bottom: 15px; }
+        .social-links { font-size: 1.5rem; margin-bottom: 15px; }
+        .social-links a { color: var(--clr-text-muted); margin: 0 10px; }
+        .social-links a:hover { color: var(--clr-gold); }
+        
+        /* --- WHATSAPP --- */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.5); z-index: 100; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #1ebe57; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: rgba(21, 21, 21, 0.98); flex-direction: column; padding: 20px 0; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.3s; }
+            .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .hero-btns { flex-direction: column; }
+            .res-form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">Tandoor<span>.</span></a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#about">Historia</a></li>
+                    <li><a href="#experience">Experiencia</a></li>
+                    <li><a href="#menu">Platos</a></li>
+                    <li><a href="#reservation">Reservas</a></li>
+                    <li>
+                        <a href="https://www.instagram.com/tandoorindianfood/" target="_blank" class="nav-social">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <i class="fa-solid fa-bars menu-toggle" id="mobile-menu"></i>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>El Auténtico Fuego de la India en el <span>Corazón de Bogotá</span></h1>
+                <p>Despierte sus sentidos con un viaje culinario de lujo. Recetas ancestrales, especias exóticas y una atmósfera inmersiva diseñada para los paladares más exigentes.</p>
+                <div class="hero-btns">
+                    <a href="#reservation" class="btn btn-red">Reservar Mi Mesa</a>
+                    <a href="#menu" class="btn btn-gold">Ver Menú</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section text-center" id="about">
+        <div class="container reveal">
+            <h2 class="section-title">Guardianes de una Tradición Milenaria</h2>
+            <p class="about-text">En Tandoor, no solo servimos alta cocina; compartimos nuestra herencia. Traemos a Bogotá el alma de los palacios de Rajasthan y la vitalidad de Nueva Delhi. Nuestro secreto reside en el <em>tandoor</em> tradicional de arcilla: un horno milenario donde el fuego vivo abraza las carnes y los panes, sellando aromas ahumados y especias vibrantes que cuentan historias de más de mil años de tradición.</p>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section bg-alt" id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Un Refugio de Sofisticación y Misticismo</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <i class="fa-solid fa-gem feature-icon"></i>
+                    <h3>El Ambiente</h3>
+                    <p>Sumérjase en un espacio donde la elegancia y la calidez se encuentran. Luces tenues, detalles en oro y rojo profundo, y una hospitalidad impecable envuelven cada rincón, creando el escenario perfecto para una velada extraordinaria.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <i class="fa-solid fa-martini-glass-citrus feature-icon"></i>
+                    <h3>Coctelería de Autor</h3>
+                    <p>Nuestra barra es un laboratorio de alquimia. Una mixología de vanguardia que fusiona destilados premium con infusiones botánicas, cardamomo y chai. Cada trago es una obra de arte diseñada para elevar los sabores vibrantes de nuestra cocina.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED DISHES -->
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Obras Maestras del Sabor</h2>
+                <p class="section-subtitle">Descubra nuestros platos insignia, preparados por chefs expertos con especias importadas directamente desde la India.</p>
+            </div>
+            <div class="dishes-grid">
+                <div class="dish-card reveal">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82bea22d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Butter Chicken" class="dish-img">
+                    <div class="dish-info">
+                        <h3>Murgh Makhani (Butter Chicken)</h3>
+                        <p>Trozos de pollo marinados en yogur y asados al carbón, bañados en una sedosa y aterciopelada salsa de tomates asados, ghee y un toque de fenogreco.</p>
+                    </div>
+                </div>
+                <div class="dish-card reveal">
+                    <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tandoori Platter" class="dish-img">
+                    <div class="dish-info">
+                        <h3>Royal Tandoori Platter</h3>
+                        <p>Una majestuosa tabla de cordero, pollo y langostinos marinados durante horas y asados en nuestro horno de arcilla para lograr un inconfundible exterior ahumado.</p>
+                    </div>
+                </div>
+                <div class="dish-card reveal">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Biryani" class="dish-img">
+                    <div class="dish-info">
+                        <h3>Hyderabadi Gosht Biryani</h3>
+                        <p>Arroz basmati cocinado a fuego lento, entrelazado con tierno cordero, hebras de azafrán puro, menta fresca y una sinfonía de especias enteras.</p>
+                    </div>
+                </div>
+                <div class="dish-card reveal">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Taj Mahal Sunset" class="dish-img">
+                    <div class="dish-info">
+                        <h3>Taj Mahal Sunset (Cóctel)</h3>
+                        <p>Ginebra premium infusionada con azafrán, equilibrada con cítricos frescos, tónica artesanal y un sutil humo de canela tostada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER -->
+    <section class="offer reveal" id="special-offer">
+        <div class="container">
+            <h2>El Atardecer del Maharajá</h2>
+            <p>Eleve sus tardes en la ciudad. Disfrute de un <strong>2x1 en nuestra coctelería de autor</strong> y reciba un <strong>10% de cortesía</strong> en su primera cena al reservar en línea. Déjese seducir por los sabores de la India al caer el sol.</p>
+            <a href="#reservation" class="btn btn-gold">Asegurar Mi Beneficio</a>
+        </div>
+    </section>
+
+    <!-- RESERVATION & CONTACT -->
+    <section class="section bg-alt" id="reservation">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Form -->
+                <div class="reveal">
+                    <h2 class="section-title" style="text-align: left; font-size: 2.5rem;">Su Mesa Está Lista.</h2>
+                    <p style="color: var(--clr-text-muted); margin-bottom: 30px;">No espere para vivir la magia. Reserve hoy y prepárese para descubrir una experiencia gastronómica que despertará todos sus sentidos.</p>
+                    
+                    <form class="res-form" id="booking-form">
+                        <input type="text" placeholder="Nombre Completo" required>
+                        <input type="tel" placeholder="Teléfono" required>
+                        <select required class="full">
+                            <option value="" disabled selected>Número de Personas</option>
+                            <option value="2">2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas</option>
+                            <option value="5+">5+ Personas (Contáctenos directamente)</option>
+                        </select>
+                        <input type="date" required>
+                        <input type="time" required>
+                        <button type="submit" class="btn btn-red full">Reservar Mi Experiencia</button>
+                    </form>
+                </div>
+
+                <!-- Info & Map -->
+                <div class="contact-info reveal">
+                    <div class="info-block">
+                        <h4><i class="fa-solid fa-location-dot"></i> Dirección</h4>
+                        <p>Cl. 69a #10 -05<br>Bogotá, Colombia</p>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fa-solid fa-phone"></i> Reservas y Contacto</h4>
+                        <p><a href="tel:+573144600374">314 4600374</a></p>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fa-brands fa-instagram"></i> Instagram</h4>
+                        <p><a href="https://www.instagram.com/tandoorindianfood/" target="_blank">@tandoorindianfood</a></p>
+                    </div>
+                    
+                    <div class="map">
+                        <iframe src="https://maps.google.com/maps?q=Cl.%2069a%20%2310-05,%20Bogot%C3%A1&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3 class="footer-tagline">Tandoor Indian Restaurant & Bar</h3>
+            <p style="color: var(--clr-text-muted); font-style: italic; margin-bottom: 20px;">Donde el fuego y la especia se vuelven arte.</p>
+            
+            <div class="social-links">
+                <a href="https://www.instagram.com/tandoorindianfood/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/573144600374" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            
+            <p style="font-size: 0.8rem; color: #666;">&copy; 2023 Tandoor Indian Restaurant. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/573144600374" target="_blank" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navbar Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.classList.toggle('fa-bars');
+            menuBtn.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.classList.add('fa-bars');
+                menuBtn.classList.remove('fa-xmark');
+            });
+        });
+
+        // Scroll Reveal Animations
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        reveals.forEach(reveal => revealOnScroll.observe(reveal));
+
+        // Form Submit Simulation
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias! Su solicitud de reserva ha sido enviada. Nos contactaremos al 3144600374 para confirmar.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
